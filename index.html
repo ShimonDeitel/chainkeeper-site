@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chain Keeper: A habit tracker for streaks you won't break. Free with 3 chains, Pro unlocks unlimited chains and pause-free pauses.">
+    <meta name="theme-color" content="#ffffff">
+    <title>Chain Keeper — Don't Break the Chain, Daily</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+
+        a {
+            color: #007AFF;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 60px 20px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #000;
+        }
+
+        .hero .subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #666;
+            max-width: 500px;
+            margin: 0 auto 40px;
+            line-height: 1.5;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 28px;
+            background: #007AFF;
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .cta-button:hover {
+            opacity: 0.85;
+            text-decoration: none;
+        }
+
+        /* Features Grid */
+        .features {
+            padding: 60px 20px;
+            background: #f9f9f9;
+        }
+
+        .features-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 40px;
+            color: #000;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F0F7FF;
+            border-radius: 8px;
+            color: #007AFF;
+        }
+
+        .feature-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #000;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Pricing */
+        .pricing {
+            padding: 60px 20px;
+        }
+
+        .pricing-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pricing h2 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 40px;
+            color: #000;
+        }
+
+        .pricing-tiers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .pricing-card {
+            padding: 32px;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            text-align: center;
+            background: white;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid #007AFF;
+            background: #F0F7FF;
+        }
+
+        .pricing-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #000;
+        }
+
+        .price {
+            font-size: 32px;
+            font-weight: 700;
+            color: #007AFF;
+            margin-bottom: 8px;
+        }
+
+        .price-label {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 24px;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin-bottom: 32px;
+            text-align: left;
+        }
+
+        .pricing-card li {
+            padding: 8px 0;
+            font-size: 14px;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pricing-card li svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            color: #007AFF;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 20px;
+            background: #f9f9f9;
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .footer-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            font-size: 13px;
+            color: #007AFF;
+        }
+
+        .footer-text {
+            font-size: 13px;
+            color: #999;
+        }
+
+        /* Dark mode */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: #1a1a1a;
+                color: #f0f0f0;
+            }
+
+            .hero h1 {
+                color: #fff;
+            }
+
+            .hero .subtitle,
+            .hero p {
+                color: #b0b0b0;
+            }
+
+            .features {
+                background: #252525;
+            }
+
+            .features h2 {
+                color: #fff;
+            }
+
+            .feature-card {
+                background: #333;
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            }
+
+            .feature-icon {
+                background: #1a3a52;
+            }
+
+            .feature-card h3 {
+                color: #fff;
+            }
+
+            .feature-card p {
+                color: #b0b0b0;
+            }
+
+            .pricing h2 {
+                color: #fff;
+            }
+
+            .pricing-card {
+                background: #333;
+                border-color: #444;
+            }
+
+            .pricing-card.featured {
+                background: #1a3a52;
+                border-color: #007AFF;
+            }
+
+            .pricing-card h3 {
+                color: #fff;
+            }
+
+            .pricing-card li {
+                color: #b0b0b0;
+            }
+
+            footer {
+                background: #252525;
+                border-top-color: #333;
+            }
+
+            .footer-text {
+                color: #888;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .hero {
+                padding: 40px 16px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero .subtitle {
+                font-size: 16px;
+            }
+
+            .features {
+                padding: 40px 16px;
+            }
+
+            .features h2 {
+                font-size: 24px;
+            }
+
+            .feature-grid {
+                gap: 20px;
+            }
+
+            .pricing {
+                padding: 40px 16px;
+            }
+
+            .pricing h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero -->
+    <section class="hero">
+        <svg class="hero-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <style>
+                    .chain-link { fill: none; stroke: #333; stroke-width: 6; stroke-linecap: round; }
+                    .chain-center { fill: none; stroke: #007AFF; stroke-width: 6; stroke-linecap: round; }
+                    @media (prefers-color-scheme: dark) {
+                        .chain-link { stroke: #fff; }
+                    }
+                </style>
+            </defs>
+            <!-- Left link -->
+            <ellipse cx="25" cy="50" rx="12" ry="20" class="chain-link"/>
+            <!-- Center link (accent) -->
+            <ellipse cx="50" cy="50" rx="12" ry="20" class="chain-center"/>
+            <!-- Right link -->
+            <ellipse cx="75" cy="50" rx="12" ry="20" class="chain-link"/>
+        </svg>
+
+        <h1>Chain Keeper</h1>
+        <p class="subtitle">Don't break the chain, daily</p>
+        <p>Track multiple habits with streaks you won't want to lose. A simple, beautiful habit tracker that lives on your device and in your iCloud.</p>
+        <a href="https://apps.apple.com" class="cta-button">Download on App Store</a>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="features-container">
+            <h2>Built for Consistency</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <line x1="6" y1="20" x2="6" y2="13"/>
+                            <line x1="12" y1="20" x2="12" y2="7"/>
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                        </svg>
+                    </div>
+                    <h3>Track Parallel Chains</h3>
+                    <p>Create multiple habits and track them all at once. Free: up to 3 chains. Pro: unlimited.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <h3>One-Tap Daily Check</h3>
+                    <p>Mark your progress in seconds. Simple, fast, and satisfying.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="17" rx="2"/>
+                            <line x1="3" y1="9" x2="21" y2="9"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <rect x="7" y="12" width="3" height="3" rx="0.5" fill="currentColor" stroke="none"/>
+                            <rect x="14" y="12" width="3" height="3" rx="0.5" fill="currentColor" stroke="none"/>
+                            <rect x="7" y="16.5" width="3" height="2.5" rx="0.5" fill="currentColor" stroke="none"/>
+                        </svg>
+                    </div>
+                    <h3>Calendar Heatmap</h3>
+                    <p>Visualize your history GitHub-style. See your consistency at a glance.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <line x1="9" y1="5" x2="9" y2="19"/>
+                            <line x1="15" y1="5" x2="15" y2="19"/>
+                        </svg>
+                    </div>
+                    <h3>Chain Bank (Pro)</h3>
+                    <p>Pause without losing your streak. Take a vacation or rest period for up to 14 days, twice a year.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect x="6" y="2" width="12" height="20" rx="3"/>
+                            <line x1="10" y1="18" x2="14" y2="18"/>
+                        </svg>
+                    </div>
+                    <h3>100% On Your Device</h3>
+                    <p>All data stays on your iOS device and in your personal iCloud. Zero servers, zero tracking.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                    </div>
+                    <h3>Optional Reminders (Pro)</h3>
+                    <p>Enable daily notifications to stay on track. Delivered locally, never tracked.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing">
+        <div class="pricing-container">
+            <h2>Free & Pro</h2>
+            <div class="pricing-tiers">
+                <div class="pricing-card">
+                    <h3>Free</h3>
+                    <div class="price">$0</div>
+                    <div class="price-label">Forever free</div>
+                    <ul>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Up to 3 chains</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>One-tap daily check-off</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Calendar heatmap</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>iCloud sync</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Sign in with Apple</li>
+                    </ul>
+                </div>
+
+                <div class="pricing-card featured">
+                    <h3>Pro</h3>
+                    <div class="price">$0.99</div>
+                    <div class="price-label">One-time purchase</div>
+                    <ul>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Unlimited chains</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Chain Bank pauses</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Heatmap export</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Daily reminders</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>All free features</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Use</a>
+                <a href="mailto:s0533495227@gmail.com">Contact</a>
+            </div>
+            <p class="footer-text">Chain Keeper is built in native Swift for iOS, with zero tracking and zero ads.</p>
+        </div>
+    </footer>
+</body>
+</html>
